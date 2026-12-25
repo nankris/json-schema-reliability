@@ -2,10 +2,9 @@
 """One extraction call through headless Codex, with or without --output-schema.
 Usage: run_json.py ARM PROMPT_ID   (ARM = schema_flag | plain_json | plain_keys)
 Raw stream -> results/raw/<arm>__<id>.jsonl, final message -> results/raw/<arm>__<id>.txt,
-one row appended to results/runs.csv. Exit 3 + _harness/QUOTA_HIT on a usage limit."""
+one row appended to results/runs.csv. Exit 3 + scripts/harness/QUOTA_HIT on a usage limit."""
 import csv, fcntl, json, os, re, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-H = "/workspace/work/tig/_harness"
 sys.path.insert(0, os.path.join(HERE, "scripts", "harness"))  # copy of the shared harness (run_one.py helpers)
 from run_one import rollout_stats, find_rollout, LIMIT_RE, QUOTA_FLAG, PRICE_IN, PRICE_CACHED, PRICE_OUT
 import jsonschema

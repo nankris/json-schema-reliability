@@ -1,4 +1,4 @@
-# #030 JSON reliability with and without a grammar (Codex `--output-schema`)
+# JSON reliability with and without a grammar (Codex `--output-schema`)
 
 **Question.** When you ask Codex for structured data, does constrained decoding (`codex exec --output-schema schema.json`) give more valid JSON than just asking for JSON in the prompt? Measured as parse-valid and schema-valid rate on 50 extraction prompts.
 
@@ -22,7 +22,7 @@
 ## Exact commands
 
 ```bash
-source /workspace/tools/setup.sh; export PATH=/workspace/tools/mlenv/bin:$PATH   # python with jsonschema, pandas, matplotlib
+# From this study folder, use Python with jsonschema, pandas and matplotlib installed.
 python scripts/build_prompts.py                         # data/prompts.jsonl + data/schemas/*.json
 python scripts/run_json.py schema_flag P01              # one call
 scripts/driver.sh 2                                     # schema_flag + plain_json, all 50 (scripts/jobs.txt)
@@ -39,7 +39,7 @@ python scripts/analyze.py
 | plain, schema in prompt | 50 | 100% | **100%** | 15,011 | 12,186 | 50/50 | 80.4 | 8.5 s | $0.0077 | $0.38 |
 | plain, key names only | 50 | 100% | **42%** | 14,670 | 12,288 | 50/50 | 95.4 | 6.4 s | $0.0070 | $0.35 |
 
-Cache probe (`probe_schema_r1..r3`, the Helium prompt with `--output-schema`, run back to back): cached input **0, 0, 0** of ~15.0K each.
+Cache probe (the Helium prompt with `--output-schema`, repeated three times back to back): cached input **0, 0, 0** of ~15.0K each.
 
 Schema-valid by domain:
 
@@ -66,8 +66,8 @@ Chart: `results/chart.png` (valid rates, input-token mix, est. cost per call).
 - Texts are short, clean Wikipedia intros. Messier inputs or much larger schemas might break plain prompting where the grammar wouldn't.
 - No ground-truth labels. The agreement figures only show consistency with the `--output-schema` answers, not correctness.
 - The keys-only arm is deliberately under-specified. Its schema failures measure the gap between the model's defaults and this schema, not JSON breakage.
-- A sandbox VM restart at ~19:48 UTC killed the first driver mid-batch. It was restarted and resumed from `runs.csv`. A few calls finished just before the restart lost their rows and were re-run (raw files overwritten), so each prompt has exactly one row per arm.
-- #014 ran on the same account during the first ~5 minutes; rate-limit percentages include it.
+- A machine restart at ~19:48 UTC interrupted collection. I resumed from `runs.csv`. A few calls finished just before the restart lost their rows and were re-run (raw files overwritten), so each prompt has exactly one row per arm.
+- My [compression versus code edits study](https://github.com/nankris/compression-vs-code-edits) ran on the same account during the first ~5 minutes; rate-limit percentages include it.
 
 ## Files
 - `scripts/build_prompts.py` (fetch + schemas), `scripts/run_json.py` (one call + grading), `scripts/driver.sh`, `scripts/jobs.txt`, `scripts/jobs_plain_keys.txt`, `scripts/analyze.py`

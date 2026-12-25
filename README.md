@@ -1,5 +1,5 @@
-# json-schema-reliability
+# JSON schema reliability
 
-Experiment arms in this repo. Each folder has its own README, code, raw results, chart and verdict.
+Independent studies of structured-output reliability. Each folder contains its methodology, code, results and conclusions.
 
-- [`030-codex-json-schema-reliability`](030-codex-json-schema-reliability/) #030 JSON reliability with and without a grammar (Codex `--output-schema`)
+- [JSON reliability with and without a grammar](codex-json-schema-reliability/) (Codex `--output-schema`)

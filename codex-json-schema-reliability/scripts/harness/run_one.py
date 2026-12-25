@@ -10,7 +10,7 @@ Writes:
   DIR/results/raw/<cond>__<task>__r<rep>.jsonl   raw `codex exec --json` event stream
   DIR/results/raw/<cond>__<task>__r<rep>.stderr  stderr (MCP noise filtered out)
   DIR/results/runs.csv                           one summary row per run (appended)
-Exits 3 and touches _harness/QUOTA_HIT if Codex reports a usage/rate limit.
+Exits 3 and touches scripts/harness/QUOTA_HIT if Codex reports a usage/rate limit.
 """
 import argparse, csv, fcntl, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 

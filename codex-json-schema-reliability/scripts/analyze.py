@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""#030 summary + chart. results/runs.csv -> results/summary.csv, results/per_domain.csv, results/field_agreement.csv, results/chart.png"""
+"""JSON extraction summary + chart. results/runs.csv -> results/summary.csv, results/per_domain.csv, results/field_agreement.csv, results/chart.png"""
 import json, os
 import pandas as pd
 import matplotlib

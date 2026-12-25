@@ -1,6 +1,6 @@
 # Codex's JSON schema flag made my extraction calls 4× pricier and no more reliable
 
-*Draft. Tech in General experiment #030. Numbers are from 153 headless Codex calls on 2026-10-14/15. All $ figures are estimates at API list price.*
+*Numbers are from 153 headless Codex calls on 2026-10-14/15. All $ figures are estimates at API list price.*
 
 If you want structured data out of a model, the textbook advice is to use constrained decoding: hand the API a JSON Schema and the model literally can't produce anything that doesn't fit. Codex CLI exposes this as `codex exec --output-schema schema.json`. I wanted to know how much it actually helps over just asking for JSON.
 
